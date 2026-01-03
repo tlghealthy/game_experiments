@@ -1,0 +1,23 @@
+{
+    "window": {
+        "width": 1280,
+        "height": 720,
+        "background_color": [30, 30, 30]
+    },
+    "cards": {
+        "count": 7,
+        "width": 250,
+        "height": 325,
+        "color": [100, 150, 200],
+        "border_color": [200, 200, 200],
+        "text_color": [255, 255, 255],
+        "background_image": "C:/Users/maxim/Documents/GitHub/experiments/games/tcg_card_fan_demo/card_border.png"
+    },
+    "fan": {
+        "radius": 500,
+        "center_x_offset": 0,
+        "center_y_offset": 200,
+        "max_angle_spread": 60,
+        "hover_lift": 80
+    }
+}

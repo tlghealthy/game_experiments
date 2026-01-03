@@ -1,0 +1,25 @@
+{
+  "id": "card.strike.v1",
+  "name": "Strike",
+  "owner_archetype": "hero.vanguard",
+  "cost": {
+    "ap": 1
+  },
+  "target": {
+    "kind": "enemy",
+    "count": 1
+  },
+  "tags": [
+    "attack",
+    "physical"
+  ],
+  "effects": [
+    {
+      "op": "deal_damage",
+      "args": {
+        "amount": 6,
+        "dtype": "physical"
+      }
+    }
+  ]
+}

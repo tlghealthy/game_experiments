@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_id = "fire_elemental"
+card_name = "Fire Elemental"
+mana_cost = 4
+card_type = 0
+description = "Burns with intense flames."
+attack = 5
+health = 3
+placeholder_color = Color(0.9, 0.3, 0.1, 1)

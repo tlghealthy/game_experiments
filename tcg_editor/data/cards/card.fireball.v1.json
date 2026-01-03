@@ -1,0 +1,33 @@
+{
+  "id": "card.fireball.v1",
+  "name": "Fireball",
+  "owner_archetype": "hero.mage",
+  "cost": {
+    "ap": 2
+  },
+  "target": {
+    "kind": "enemy",
+    "count": 1
+  },
+  "tags": [
+    "attack",
+    "magic",
+    "fire"
+  ],
+  "effects": [
+    {
+      "op": "deal_damage",
+      "args": {
+        "amount": 12,
+        "dtype": "magic"
+      }
+    },
+    {
+      "op": "apply_status",
+      "args": {
+        "status": "burn",
+        "stacks": 2
+      }
+    }
+  ]
+}

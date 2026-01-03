@@ -1,0 +1,64 @@
+[gd_scene load_steps=7 format=3 uid="uid://main_game_001"]
+
+[ext_resource type="Script" path="res://scripts/main_game.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://hand_scene_001" path="res://scenes/components/hand.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://play_area_001" path="res://scenes/components/play_area.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://game_ui_001" path="res://scenes/ui/game_ui.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://pile_viewer_001" path="res://scenes/ui/pile_viewer.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://pile_visual_001" path="res://scenes/components/pile_visual.tscn" id="6"]
+
+[node name="MainGame" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0.15, 0.2, 0.15, 1)
+
+[node name="OpponentArea" type="Node2D" parent="."]
+position = Vector2(0, -400)
+
+[node name="OpponentHand" parent="OpponentArea" instance=ExtResource("2")]
+position = Vector2(0, -100)
+
+[node name="OpponentDeckVisual" parent="OpponentArea" instance=ExtResource("6")]
+offset_left = -800.0
+offset_top = -125.0
+offset_right = -620.0
+offset_bottom = 125.0
+
+[node name="OpponentDiscardVisual" parent="OpponentArea" instance=ExtResource("6")]
+offset_left = 620.0
+offset_top = -125.0
+offset_right = 800.0
+offset_bottom = 125.0
+
+[node name="PlayArea" parent="." instance=ExtResource("3")]
+position = Vector2(0, 0)
+
+[node name="PlayerArea" type="Node2D" parent="."]
+position = Vector2(0, 400)
+
+[node name="PlayerHand" parent="PlayerArea" instance=ExtResource("2")]
+position = Vector2(0, 100)
+
+[node name="PlayerDeckVisual" parent="PlayerArea" instance=ExtResource("6")]
+offset_left = -800.0
+offset_top = -125.0
+offset_right = -620.0
+offset_bottom = 125.0
+
+[node name="PlayerDiscardVisual" parent="PlayerArea" instance=ExtResource("6")]
+offset_left = 620.0
+offset_top = -125.0
+offset_right = 800.0
+offset_bottom = 125.0
+
+[node name="GameUI" parent="." instance=ExtResource("4")]
+
+[node name="PileViewer" parent="." instance=ExtResource("5")]
+
+[node name="DragPreview" type="CanvasLayer" parent="."]
+layer = 100

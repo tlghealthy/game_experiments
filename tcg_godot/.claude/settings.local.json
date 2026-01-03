@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"C:\\Users\\maxim\\Documents\\GitHub\\experiments\\games\\tcg_godot\" /a)",
+      "Bash(cmd /c dir \"C:\\Users\\maxim\\Documents\\GitHub\\experiments\\games\\tcg_godot\")",
+      "Bash(powershell -Command:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

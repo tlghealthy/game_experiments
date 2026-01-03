@@ -1,0 +1,23 @@
+{
+  "id": "card.defend.v1",
+  "name": "Defend",
+  "owner_archetype": "hero.vanguard",
+  "cost": {
+    "ap": 1
+  },
+  "target": {
+    "kind": "self",
+    "count": 1
+  },
+  "tags": [
+    "skill"
+  ],
+  "effects": [
+    {
+      "op": "gain_guard",
+      "args": {
+        "amount": 5
+      }
+    }
+  ]
+}

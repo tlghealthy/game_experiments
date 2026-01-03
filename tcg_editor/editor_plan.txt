@@ -1,0 +1,205 @@
+If your game’s “wow” is Rulecraft, then your editor’s “wow” should be: you can author rules like game objects, test them instantly, and see exactly how they mutate combat. Think of it like a level editor, except the “level geometry” is combat logic.
+
+Here are the core editor features I’d build (ordered by “most leverage per hour”):
+
+1) Battle Sandbox (the playtest heart)
+
+A one-screen arena where you can spawn anything and hit Run.
+
+Spawn party (2–4 heroes), enemies, and a Scene
+
+Choose starting decks/loadouts
+
+Toggle “perfect info” vs “fog of war”
+
+Step controls: Play / Pause / Step turn / Step action / Rewind
+
+Speed slider + auto-run 100 turns
+
+“Seed” control (reproducible randomness)
+
+Must-have overlays
+
+Live intents
+
+Active Laws (Rulecraft banner row)
+
+Coherence/HP/Guard graphs over time
+
+Event log with filters (“damage”, “rule changes”, “draw”, “status”, “interrupt”)
+
+2) Card & Law Authoring (data-first, fast iteration)
+
+Two main asset types: Cards and Laws (plus Statuses, Keywords, Enemies).
+
+Card editor
+
+Name, cost, owner (class/hero), rarity/tier, tags
+
+Targets (self/ally/enemy/area/random), constraints, preview text
+
+Effects list (stackable “effect blocks”)
+
+Anim/sfx hooks (optional placeholders)
+
+Law editor (Rulecraft)
+
+Laws are “persistent rule modifiers”. Give them their own editor so they don’t feel like just another card.
+
+Scope: global / side / entity / zone (hand, draw pile, discard, battlefield)
+
+Duration: until broken, X rounds, while sustained
+
+Sustain cost: Coherence drain, AP tax, “upkeep” card
+
+Conflict rules: max active Laws, priority, replacement/inversion behavior
+
+Break conditions: dispel, damage threshold, specific counters, coherence drop
+
+Golden feature: “Before/After” rule diff view
+Shows what the Law changes in plain language and as machine-readable diffs.
+
+3) A Visual Rules Graph (no-code, not low-power)
+
+You want a system designers can feel. Use a node graph for logic, but keep it constrained.
+
+Nodes: Trigger, Condition, Modify, Replace, Redirect, Create, Consume, Random, Query
+
+Typed connections: numbers, entities, zones, intents, keywords
+
+Validation: “this Law can cause infinite loop” warnings
+
+“Simulate this node” button with sample inputs
+
+Key constraint: 20-node soft limit per Law. If it grows beyond that, you’re writing a mini-program. The editor should gently resist that.
+
+4) Keyword & Status Studio (your mechanics palette)
+
+This is where elegance comes from. Keywords are your reusable verbs.
+
+Define status stacks, decay rules, refresh rules
+
+Define keyword semantics (e.g., Echo, Seal, Anchor)
+
+Define interactions (e.g., “Paradox damage applies Fray if target has Sigil”)
+
+Auto-generate tooltip text from the definition (single source of truth)
+
+Add a “keyword conflicts” report:
+
+mutually exclusive statuses
+
+stacking rules that explode balance
+
+unclear ordering with Laws
+
+5) Enemy & Encounter Builder (with intent scripting)
+
+This editor should make enemies authorable like puzzles.
+
+Enemy editor
+
+Stats + resistances + “plane” (Material/Myth if you keep that)
+
+Deck or intent table (weighted actions)
+
+Conditional intents (“if player has 2+ Laws active, do Dispel”)
+
+Phases triggered by HP/Coherence thresholds
+
+Encounter editor
+
+Enemy lineup templates
+
+Scene deck assignment
+
+Difficulty budget + automatic scaling rules
+
+“Preview intents” and “Expected damage ranges” (approximate, not perfect)
+
+6) Scene & Universe Deck Editor (environment as a combatant)
+
+Your mind-twist vibe lives here.
+
+Scene cards (hazards, cosmic jokes, reality shifts)
+
+Reveal cadence (every round, every 2 rounds, on triggers)
+
+Negotiation hooks (Offers, bargains)
+
+Compatibility rules (which biomes/eras/universes can include which Scenes)
+
+Add “Scene volatility” rating so you can keep some encounters stable and others delightfully cursed.
+
+7) Progression & Skill Tree Editor (unlock-driven deckbuilding)
+
+This is basically your “content router”.
+
+Skill tree graph (nodes unlock cards, Laws, runes, modules)
+
+Dependencies, costs, tiers
+
+Loadout constraints by progression tier
+
+“Preview build” tool: pick a point on the tree and see what decks are possible
+
+Super useful: “Build explorer”
+Select 2–4 heroes + unlocked pool → shows recommended archetype clusters and synergy hints (purely heuristic).
+
+8) Balance Toolkit (you’ll live here)
+
+You don’t need perfect balance modeling, but you need fast feedback loops.
+
+Batch simulations (AI vs AI, or AI controlling player with heuristics)
+
+Heatmaps: win rate by encounter, by Law usage, by hero comp
+
+“Outlier detector”: cards/Laws with extreme impact
+
+Tuning knobs: global multipliers, difficulty curves, sustain costs
+
+And a simple “budget” system:
+
+Each card has a computed power estimate based on effects.
+
+Each Law has a rule disruption score (how much it changes core rules).
+
+9) Packager: Export, Versioning, Mod support
+
+Treat your content like code.
+
+Content is stored as JSON/YAML with stable IDs
+
+Diff viewer between versions of a card/Law
+
+One-click export to “playable build”
+
+Mod folders that can override base assets
+
+Integrity checks (missing references, cycles, invalid targets)
+
+10) UX glue that makes it feel magical
+
+These are tiny, high impact features:
+
+Global search (“show me all Laws that modify draw”)
+
+Tag-based browsing (Paradox, Seal, Sustain, Dispel)
+
+“Duplicate and tweak” workflow (fork mechanics quickly)
+
+Inline tooltips everywhere, auto-generated from definitions
+
+One-click “spawn this in sandbox”
+
+If you only build 4 things first (MVP editor)
+
+Battle Sandbox + Rewind + Log
+
+Card editor (effects blocks, targeting, text auto-gen)
+
+Law editor (scope, sustain, break, priority)
+
+Enemy/encounter editor (simple intent tables)
+
+Everything else can come after, but those four let you iterate on Rulecraft at high speed.

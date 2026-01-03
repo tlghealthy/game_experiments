@@ -1,0 +1,14 @@
+{
+  "id": "card.new_1767389408",
+  "name": "New Card",
+  "owner_archetype": "hero.generic",
+  "cost": {
+    "ap": 1
+  },
+  "target": {
+    "kind": "enemy",
+    "count": 1
+  },
+  "tags": [],
+  "effects": []
+}

@@ -1,0 +1,108 @@
+{
+  "settings": {
+    "base_radius": 200,
+    "radius_per_level": 120,
+    "node_radius": 30,
+    "line_width": 2,
+    "font_size": 24,
+    "colors": {
+      "node_default": [100, 150, 200],
+      "node_hovered": [200, 100, 100],
+      "line": [150, 150, 150],
+      "background": [30, 30, 30],
+      "text": [255, 255, 255]
+    }
+  },
+  "nodes": [
+    {
+      "id": "root",
+      "name": "Root",
+      "description": "The root node of the skill tree.",
+      "parent_id": null
+    },
+    {
+      "id": "combat",
+      "name": "Combat",
+      "description": "Skills that improve your effectiveness in battle.",
+      "parent_id": "root"
+    },
+    {
+      "id": "sword_mastery",
+      "name": "Sword Mastery",
+      "description": "Increases damage dealt with swords.",
+      "parent_id": "combat"
+    },
+    {
+      "id": "archery",
+      "name": "Archery",
+      "description": "Improves accuracy and damage when using bows.",
+      "parent_id": "combat"
+    },
+    {
+      "id": "shield_block",
+      "name": "Shield Block",
+      "description": "Enhances your ability to block incoming attacks.",
+      "parent_id": "combat"
+    },
+    {
+      "id": "magic",
+      "name": "Magic",
+      "description": "Skills that allow you to harness mystical energies.",
+      "parent_id": "root"
+    },
+    {
+      "id": "fireball",
+      "name": "Fireball",
+      "description": "Casts a ball of fire that burns enemies.",
+      "parent_id": "magic"
+    },
+    {
+      "id": "ice_shards",
+      "name": "Ice Shards",
+      "description": "Launches sharp shards of ice to slow foes.",
+      "parent_id": "magic"
+    },
+    {
+      "id": "lightning_bolt",
+      "name": "Lightning Bolt",
+      "description": "Summons a bolt of lightning to strike foes.",
+      "parent_id": "magic"
+    },
+    {
+      "id": "stealth",
+      "name": "Stealth",
+      "description": "Skills for sneaking, theft and surprise attacks.",
+      "parent_id": "root"
+    },
+    {
+      "id": "sneak",
+      "name": "Sneak",
+      "description": "Makes you quieter and harder to detect.",
+      "parent_id": "stealth"
+    },
+    {
+      "id": "lockpicking",
+      "name": "Lockpicking",
+      "description": "Allows you to open locked doors and chests.",
+      "parent_id": "stealth"
+    },
+    {
+      "id": "backstab",
+      "name": "Backstab",
+      "description": "Deal massive damage when attacking from behind.",
+      "parent_id": "stealth"
+    },
+    {
+      "id": "short_sword_mastery",
+      "name": "Short Sword Mastery",
+      "description": "Increases damage dealt with short swords.",
+      "parent_id": "sword_mastery"
+    },
+    {
+      "id": "long_sword_mastery",
+      "name": "Long Sword Mastery",
+      "description": "Increases damage dealt with long swords.",
+      "parent_id": "sword_mastery"
+    }
+  ]
+}

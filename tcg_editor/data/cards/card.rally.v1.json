@@ -1,0 +1,30 @@
+{
+  "id": "card.rally.v1",
+  "name": "Rally",
+  "owner_archetype": "hero.leader",
+  "cost": {
+    "ap": 0
+  },
+  "target": {
+    "kind": "self",
+    "count": 1
+  },
+  "tags": [
+    "skill",
+    "shout"
+  ],
+  "effects": [
+    {
+      "op": "draw",
+      "args": {
+        "count": 2
+      }
+    },
+    {
+      "op": "heal",
+      "args": {
+        "amount": 2
+      }
+    }
+  ]
+}

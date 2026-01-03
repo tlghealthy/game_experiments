@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_id = "skeleton_warrior"
+card_name = "Skeleton Warrior"
+mana_cost = 2
+card_type = 0
+description = "An undead soldier risen from the grave."
+attack = 2
+health = 2
+placeholder_color = Color(0.6, 0.6, 0.6, 1)

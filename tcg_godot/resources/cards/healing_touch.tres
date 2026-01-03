@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/card/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_id = "healing_touch"
+card_name = "Healing Touch"
+mana_cost = 2
+card_type = 1
+description = "Restore 5 health to any target."
+attack = 0
+health = 0
+placeholder_color = Color(0.2, 0.9, 0.5, 1)

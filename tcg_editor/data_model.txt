@@ -1,0 +1,289 @@
+Here’s a minimal, editor-friendly data model that stays small but can grow into Rulecraft without turning into a full programming language.
+
+The philosophy: everything is data; runtime is an event pipeline + small interpreters for Effects and Laws.
+
+1) Core principles
+
+Stable IDs everywhere (string GUIDs or slug+hash).
+
+Assets are immutable “defs”. Combat uses “instances”.
+
+Mechanics hook into combat through Events.
+
+A Law is just a persistent event modifier with sustain and break rules.
+
+2) Asset definitions (what you author in the editor)
+2.1 CardDef
+{
+  "id": "card.strike.v1",
+  "name": "Strike",
+  "owner_archetype": "hero.vanguard",
+  "cost": { "ap": 1 },
+  "target": { "kind": "enemy", "count": 1 },
+  "tags": ["attack", "physical"],
+  "effects": [
+    { "op": "deal_damage", "args": { "amount": 6, "dtype": "physical" } }
+  ]
+}
+
+2.2 EffectBlock (small instruction set)
+
+An effect block is: op + args + optional condition.
+
+{
+  "op": "apply_status",
+  "when": { "op": "target_has_status", "args": { "status": "status.fray" } },
+  "args": { "status": "status.sigil", "stacks": 1, "duration": "end_of_fight" }
+}
+
+
+Minimal ops to start (12-ish):
+
+deal_damage {amount, dtype}
+
+gain_guard {amount}
+
+gain_coherence {amount}
+
+apply_status {status, stacks, duration}
+
+remove_status {status, stacks}
+
+draw {count, owner?}
+
+discard {count, from: "hand"}
+
+exhaust {card_ref}
+
+add_card {card_def, to_zone}
+
+transform_card {from_def, to_def}
+
+add_law {law_def}
+
+remove_law {law_ref}
+
+You can add more later, but try hard to compose with these.
+
+2.3 StatusDef
+{
+  "id": "status.fray",
+  "name": "Fray",
+  "stacking": "stack",
+  "max_stacks": 9,
+  "decay": { "timing": "turn_end", "amount": 1 },
+  "tags": ["paradox"]
+}
+
+2.4 LawDef (Rulecraft)
+
+A Law has:
+
+Triggers: which events it listens to
+
+Modifiers: how it edits events or state
+
+Upkeep: sustain costs each round
+
+Break: conditions that remove it
+
+Priority: ordering when multiple Laws collide
+
+{
+  "id": "law.gravity_forgets.v1",
+  "name": "Gravity Forgets",
+  "scope": "global",
+  "priority": 50,
+  "upkeep": [
+    { "op": "pay_coherence", "args": { "amount": 1, "payer": "owner" } }
+  ],
+  "listens_to": ["event.calc_card_cost", "event.end_round"],
+  "mods": [
+    {
+      "op": "modify_event",
+      "args": {
+        "event": "event.calc_card_cost",
+        "where": { "op": "event_card_has_tag", "args": { "tag": "heavy" } },
+        "patch": [
+          { "op": "set", "path": "result.ap", "value": { "op": "max", "args": [{ "path": "result.ap" }, 0] } },
+          { "op": "add_tag", "path": "event.card_runtime_tags", "value": "swift" }
+        ]
+      }
+    }
+  ],
+  "breaks": [
+    { "op": "owner_coherence_below", "args": { "value": 1 } }
+  ],
+  "on_break": [
+    { "op": "log", "args": { "text": "Gravity remembers, with a sigh." } }
+  ]
+}
+
+
+Minimal mod ops (keep tiny):
+
+modify_event {event, where, patch[]}
+
+redirect_target {event, where, to_target_spec}
+
+cancel_event {event, where}
+
+override_value {event, path, value_expr}
+
+add_rule_tag {tag} / remove_rule_tag {tag} (useful for UI and simple checks)
+
+Patch ops (micro JSON-Patch):
+
+set {path, value}
+
+add {path, value}
+
+mul {path, value}
+
+clamp {path, min, max}
+
+add_tag {path, value} / remove_tag {path, value}
+
+This gives Laws real bite without a full scripting language.
+
+2.5 EnemyDef + Intent script (minimal)
+{
+  "id": "enemy.cultist_parallax.v1",
+  "name": "Cultist of Parallax",
+  "stats": { "hp": 42, "coh": 18, "guard": 0 },
+  "intents": [
+    {
+      "if": { "op": "player_has_active_law", "args": { "min": 1 } },
+      "do": { "op": "use_card", "args": { "card_def": "card.dispel_law.v1", "target": "random_player" } },
+      "weight": 3
+    },
+    {
+      "do": { "op": "use_card", "args": { "card_def": "card.paradox_bolt.v1", "target": "lowest_coherence_player" } },
+      "weight": 7
+    }
+  ]
+}
+
+2.6 EncounterDef + Scene deck
+{
+  "id": "encounter.museum_of_tomorrow.v1",
+  "enemies": ["enemy.cultist_parallax.v1", "enemy.cultist_parallax.v1"],
+  "scene_deck": ["scene.time_tax.v1", "scene.mirrors_laugh.v1"],
+  "seed": 123456
+}
+
+2.7 SkillTreeNodeDef (unlocks cards and laws)
+{
+  "id": "node.paradox_101",
+  "name": "Paradox 101",
+  "cost": 1,
+  "requires": ["node.root"],
+  "unlocks": {
+    "cards": ["card.paradox_bolt.v1"],
+    "laws": ["law.gravity_forgets.v1"],
+    "statuses": ["status.fray"]
+  }
+}
+
+3) Runtime state (what the simulator runs)
+3.1 CombatState
+{
+  "seed": 123456,
+  "rng_index": 0,
+  "round": 3,
+  "phase": "player",
+  "entities": { "e1": { "...": "EntityState" }, "e2": { "...": "EntityState" } },
+  "zones": {
+    "e1": { "deck": ["ci1","ci2"], "hand": ["ci3"], "discard": [], "exile": [] }
+  },
+  "shared_hand_order": ["ci3","ci9","ci12"],
+  "active_laws": ["li7","li8"],
+  "scene": { "deck": ["si1","si2"], "discard": [], "active": ["si2"] },
+  "log": []
+}
+
+3.2 EntityState
+{
+  "id": "e1",
+  "def": "hero.vanguard.v1",
+  "team": "players",
+  "stats": { "hp": { "cur": 30, "max": 30 }, "coh": { "cur": 12, "max": 12 }, "guard": { "cur": 5 } },
+  "resources": { "ap": { "cur": 2, "max": 2 } },
+  "statuses": { "status.fray": 2 },
+  "runtime_tags": []
+}
+
+3.3 CardInstance / LawInstance
+
+Instances let you upgrade, mutate, or annotate without changing defs.
+
+{ "id": "ci3", "def": "card.strike.v1", "owner": "e1", "mods": [], "runtime_tags": [] }
+
+{
+  "id": "li7",
+  "def": "law.gravity_forgets.v1",
+  "owner": "e1",
+  "age_rounds": 2,
+  "runtime_tags": ["sustained"]
+}
+
+4) The event pipeline (the whole “engine” in one idea)
+
+Every meaningful action becomes an Event. Laws and statuses can modify events before they resolve.
+
+4.1 Minimal Event shape
+{
+  "type": "event.apply_damage",
+  "source": "e1",
+  "target": "enemy_2",
+  "payload": { "amount": 6, "dtype": "physical", "can_crit": false },
+  "result": { "final_amount": 0 }
+}
+
+4.2 Suggested core events (start small)
+
+event.turn_start, event.turn_end, event.round_start, event.round_end
+
+event.play_card
+
+event.calc_card_cost
+
+event.draw_cards
+
+event.apply_damage (great hook point)
+
+event.apply_status
+
+event.entity_defeated
+
+event.intent_choose / event.intent_reveal
+
+How resolution works (conceptually):
+
+Create event with payload.
+
+Collect modifiers from:
+
+Active Laws (global then side then entity scope)
+
+Status handlers (if you later add reactive statuses)
+
+Scene active effects
+
+Apply in deterministic order (priority + stable tie-break).
+
+Execute final event (mutate CombatState).
+
+Log.
+
+That’s it. Everything else is content.
+
+5) Why this is “minimal but powerful”
+
+Cards stay simple: a list of effect blocks.
+
+Laws stay authorable: “listen to event, patch event”.
+
+Your editor can expose Laws as a friendly “Rule Diff” UI without needing a real scripting language.
+
+Deterministic seeds + logged events make rewind trivial.
